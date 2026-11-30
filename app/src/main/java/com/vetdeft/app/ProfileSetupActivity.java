@@ -57,12 +57,11 @@ public class ProfileSetupActivity extends AppCompatActivity {
         }
 
         SharedPreferences prefs = getSharedPreferences("vetdeft_profile", MODE_PRIVATE);
-        boolean saved = prefs.edit()
+        prefs.edit()
                 .putString("display_name", name)
                 .putString("role", role)
                 .putString("practice_name", practice)
-                .apply() == null;
-        // SharedPreferences.apply() is asynchronous and returns void; values are saved locally.
+                .apply();
         Toast.makeText(this, "Profile saved on this device", Toast.LENGTH_SHORT).show();
         startActivity(new android.content.Intent(this, DashboardActivity.class));
         finish();
