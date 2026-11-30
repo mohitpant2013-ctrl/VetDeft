@@ -10,7 +10,7 @@ import java.util.List;
 
 public class WorkspaceActivity extends AppCompatActivity {
     private LocalStore store;
-    private LinearLayout content;
+    private LinearLayout content, listContainer;
     private String section, role;
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
@@ -31,6 +31,7 @@ public class WorkspaceActivity extends AppCompatActivity {
         else if ("customers".equals(section)) entryForm("Customer name", "Phone / notes", "customer");
         else entryForm("Pet name", "Species / breed / notes", "pet");
         addText("Saved " + title, 19, 0xFF123451, true);
+        listContainer = new LinearLayout(this); listContainer.setOrientation(LinearLayout.VERTICAL); content.addView(listContainer, params(-1, -2));
         refreshList();
         MaterialButton back = new MaterialButton(this); back.setText("Back to dashboard"); back.setOnClickListener(v -> finish());
         content.addView(back, params(-1, dp(52)));
@@ -60,20 +61,22 @@ public class WorkspaceActivity extends AppCompatActivity {
         content.addView(save, params(-1, dp(52)));
     }
     private void refreshList() {
-        int start = "appointments".equals(section) ? 6 : 5;
-        while (content.getChildCount() > start) content.removeViewAt(start);
+        listContainer.removeAllViews();
         List<String> rows = "appointments".equals(section) ? store.appointments() : store.entries("customers".equals(section) ? "customer" : "pet");
-        if (rows.isEmpty()) { addText("Nothing here yet. Add your first entry above.", 14, 0xFF718398, false); return; }
+        if (rows.isEmpty()) {
+            TextView empty = new TextView(this); empty.setText("Nothing here yet. Add your first entry above."); empty.setTextSize(14); empty.setTextColor(0xFF718398);
+            listContainer.addView(empty, params(-1, -2)); return;
+        }
         for (String row : rows) {
             MaterialCardView card = new MaterialCardView(this); card.setRadius(dp(14)); card.setCardElevation(dp(1));
             LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(dp(16),dp(14),dp(16),dp(14));
             TextView text = new TextView(this); text.setText(row); text.setTextColor(0xFF123451); text.setTextSize(15); box.addView(text);
-            card.addView(box); LinearLayout.LayoutParams p = params(-1,-2); p.topMargin=dp(9); content.addView(card,p);
+            card.addView(box); LinearLayout.LayoutParams p = params(-1,-2); p.topMargin=dp(9); listContainer.addView(card,p);
         }
     }
     private EditText field(String hint) {
         EditText e = new EditText(this); e.setSingleLine(false); e.setHint(hint); e.setTextSize(15);
-        e.setPadding(dp(14),dp(10),dp(14),dp(10)); e.setBackgroundResource(com.google.android.material.R.drawable.abc_edit_text_material);
+        e.setPadding(dp(14),dp(10),dp(14),dp(10));
         LinearLayout.LayoutParams p=params(-1,dp(54)); p.topMargin=dp(8); content.addView(e,p); return e;
     }
     private void addText(String s,int size,int color,boolean bold) {
