@@ -2,31 +2,34 @@
 
 VetDeft is an Android-first veterinary practice and pet-parent app.
 
-## Current milestone: 0.2-alpha — profile and workspace foundation
-- Java + XML Android application with a blue/white Material UI
-- Veterinarian and pet-parent role selection
-- Role-specific local profile setup
-- Separate veterinarian and pet-parent dashboard layouts
-- Profile saved locally on the device with Android SharedPreferences
-- Android 7.0+ (API 24)
-- GitHub Actions cloud APK build
+## Current milestone: 0.3-alpha — local workflow build
+- Java + XML Android application with a refreshed blue/white Material dashboard.
+- Veterinarian and pet-parent role selection and editable local profiles.
+- Profile phone field and native Call action using Android's dialler (no calls are placed automatically).
+- Veterinarians can create and view local appointments.
+- Veterinarians can add and view customer entries.
+- Pet parents can add and view pet entries.
+- Local SQLite storage persists appointment/customer/pet entries across app restarts.
+- Android 7.0+ (API 24); APK built by GitHub Actions.
 
-## Current limitations
-- Profiles are local-only; account authentication and cloud sync are not connected.
-- Customer, pet, appointment, medical-record and social modules are still under development.
-- The AI assistant is a labelled placeholder. No diagnosis or prescribing feature is active.
-- Do not enter real patient records until authentication, access control, backups and privacy protections are implemented.
+## Important limitations
+- This is a local alpha: no sign-in, cloud sync, multi-device sharing, notifications, or remote veterinarian directory.
+- Appointment date/time is currently entered as text; status editing, rescheduling and deletion are not implemented yet.
+- Customer/pet entries are basic local records, not a complete medical record system.
+- The phone field is a manually entered contact number. The Call button opens the Android dialler for user confirmation.
+- The AI assistant remains a placeholder. No diagnosis or prescribing feature is active.
+- Do not enter real patient records until authentication, access control, backups and privacy protections are implemented and reviewed.
 
 ## Build
-Push to `main` or run **Actions → Build VetDeft APK → Run workflow**.
-Download the `VetDeft-0.2-alpha-debug` artifact from the completed run.
+Push to main or run Actions → Build VetDeft APK → Run workflow.
+Download the VetDeft-0.3-alpha-debug artifact from a completed run and unzip it to get app-debug.apk.
 
 ## Product rules
 - Only veterinarians create and manage appointments.
-- Customers can discover and follow public veterinarian profiles.
+- Customers can discover and follow public veterinarian profiles (not implemented in this alpha).
 - AI features must be educational/administrative support, not autonomous diagnosis or prescribing.
 - Clinical decisions remain with the veterinarian.
 - Secrets and AI provider keys must never be embedded in the APK.
 
-## Planned milestones
-Secure authentication and roles, practice setup, customers and pets, appointment workflow, medical records, public profiles/follows, safe AI assistant, notifications and sync, security and release testing.
+## Next milestones
+Appointment status/rescheduling, richer customer and pet profiles, medical records, public profiles/follows, secure authentication, sync, notifications, safe AI assistant, security testing and release.
