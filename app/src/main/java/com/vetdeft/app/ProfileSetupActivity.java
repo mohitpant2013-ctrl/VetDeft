@@ -14,6 +14,7 @@ public class ProfileSetupActivity extends AppCompatActivity {
     private String role;
     private EditText nameInput;
     private EditText practiceInput;
+    private EditText phoneInput;
     private View practiceLayout;
 
     @Override
@@ -30,6 +31,11 @@ public class ProfileSetupActivity extends AppCompatActivity {
         TextView subtitle = findViewById(R.id.profileSubtitle);
         nameInput = findViewById(R.id.nameInput);
         practiceInput = findViewById(R.id.practiceInput);
+        phoneInput = findViewById(R.id.phoneInput);
+        android.content.SharedPreferences existing = getSharedPreferences("vetdeft_profile", MODE_PRIVATE);
+        nameInput.setText(existing.getString("display_name", ""));
+        practiceInput.setText(existing.getString("practice_name", ""));
+        phoneInput.setText(existing.getString("phone", ""));
         practiceLayout = findViewById(R.id.practiceLayout);
         MaterialButton saveButton = findViewById(R.id.saveProfileButton);
 
@@ -45,6 +51,7 @@ public class ProfileSetupActivity extends AppCompatActivity {
     private void saveProfile() {
         String name = nameInput.getText().toString().trim();
         String practice = practiceInput.getText().toString().trim();
+        String phone = phoneInput.getText().toString().trim();
         if (name.isEmpty()) {
             nameInput.setError("Please enter your name");
             nameInput.requestFocus();
@@ -61,6 +68,7 @@ public class ProfileSetupActivity extends AppCompatActivity {
                 .putString("display_name", name)
                 .putString("role", role)
                 .putString("practice_name", practice)
+                .putString("phone", phone)
                 .apply();
         Toast.makeText(this, "Profile saved on this device", Toast.LENGTH_SHORT).show();
         startActivity(new android.content.Intent(this, DashboardActivity.class));
