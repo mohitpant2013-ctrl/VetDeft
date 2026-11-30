@@ -16,7 +16,7 @@ veterinary-practice privacy review.
   atomic Firestore batch.
 - Customer, pet, appointment, medical-record and prescription documents are
   scoped under an organization.
-- Appointment creation is restricted to `veterinarian` and `practice_admin`.
+- Appointment creation and updates are restricted to `veterinarian` members only; practice administrators cannot create appointments unless they also hold a veterinarian role.
   Customer accounts can read their own appointment but cannot create or edit it.
 - Clinical records are not hard-deleted; archive/retention workflows must be
   implemented before production use.
