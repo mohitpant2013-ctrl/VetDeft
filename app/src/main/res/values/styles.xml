@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="vet_blue">#1769AA</color>
+    <color name="vet_navy">#123451</color>
+    <color name="vet_bg">#F3F7FB</color>
+    <style name="Theme.VetDeft" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vet_blue</item>
+        <item name="colorPrimaryVariant">@color/vet_navy</item>
+        <item name="colorSecondary">#36A6A0</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:statusBarColor">@color/vet_navy</item>
+        <item name="android:navigationBarColor">@color/vet_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/vet_bg</item>
+    </style>
+</resources>
