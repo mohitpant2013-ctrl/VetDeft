@@ -5,6 +5,7 @@
         android:label="VetDeft"
         android:theme="@style/Theme.VetDeft"
         android:supportsRtl="true">
+        <activity android:name=".WorkspaceActivity" android:exported="false" />
         <activity android:name=".DashboardActivity" android:exported="false" />
         <activity android:name=".ProfileSetupActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
