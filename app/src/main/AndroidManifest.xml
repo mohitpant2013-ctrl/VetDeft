@@ -5,6 +5,8 @@
         android:label="VetDeft"
         android:theme="@style/Theme.VetDeft"
         android:supportsRtl="true">
+        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity android:name=".ProfileSetupActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
