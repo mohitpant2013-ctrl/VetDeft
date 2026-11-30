@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
         Intent intent = new Intent(this, ProfileSetupActivity.class);
         intent.putExtra(ProfileSetupActivity.EXTRA_ROLE, role);
         startActivity(intent);
+        finish();
     }
 
     private void openDashboard() {
