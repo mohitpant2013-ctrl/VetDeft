@@ -10,26 +10,52 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="🐾 VetDeft"
-            android:textColor="@color/vet_navy"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🐾 VetDeft"
+                android:textColor="@color/vet_navy"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/roleChip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#E2EFFA"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="7dp"
+                android:text="WORKSPACE"
+                android:textColor="@color/vet_blue"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
         <TextView
             android:id="@+id/dashboardGreeting"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="26dp"
             android:text="Hello 👋"
             android:textColor="@color/vet_navy"
-            android:textSize="24sp"
+            android:textSize="25sp"
             android:textStyle="bold" />
+        <TextView
+            android:id="@+id/dashboardDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Your veterinary workspace"
+            android:textColor="#61758A"
+            android:textSize="14sp" />
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
+            android:layout_marginTop="20dp"
             app:cardBackgroundColor="@color/vet_navy"
             app:cardCornerRadius="22dp"
             app:cardElevation="2dp">
@@ -39,143 +65,91 @@
                 android:orientation="vertical"
                 android:padding="22dp">
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="YOUR PRACTICE, IN ONE PLACE"
+                    android:textColor="#B9D8F2"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+                <TextView
                     android:id="@+id/dashboardTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Your workspace"
+                    android:layout_marginTop="9dp"
+                    android:text="Veterinary workspace"
                     android:textColor="#FFFFFF"
-                    android:textSize="22sp"
+                    android:textSize="23sp"
                     android:textStyle="bold" />
                 <TextView
-                    android:id="@+id/dashboardDescription"
+                    android:id="@+id/primarySectionTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
+                    android:text="Quick actions"
                     android:textColor="#D5E6F5"
                     android:textSize="14sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
         <TextView
-            android:id="@+id/primarySectionTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="26dp"
-            android:text="Your workspace"
+            android:layout_marginTop="25dp"
+            android:text="Manage your day"
             android:textColor="@color/vet_navy"
             android:textSize="19sp"
             android:textStyle="bold" />
-        <com.google.android.material.card.MaterialCardView
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/appointmentsButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="58dp"
             android:layout_marginTop="12dp"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#DCE7F0"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-                <TextView
-                    android:id="@+id/tileOneTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Customers and patients"
-                    android:textColor="@color/vet_navy"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tileOneDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:textColor="#667B8F"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.card.MaterialCardView
+            android:gravity="center_vertical"
+            android:text="  📅   Appointments"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/recordsButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="58dp"
             android:layout_marginTop="10dp"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#DCE7F0"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-                <TextView
-                    android:id="@+id/tileTwoTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Appointments"
-                    android:textColor="@color/vet_navy"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tileTwoDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:textColor="#667B8F"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.card.MaterialCardView
+            android:gravity="center_vertical"
+            android:text="  🐾   Customers &amp; patients"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/callButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="58dp"
             android:layout_marginTop="10dp"
-            app:cardCornerRadius="18dp"
-            app:cardElevation="1dp"
-            app:strokeColor="#DCE7F0"
-            app:strokeWidth="1dp">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
-                <TextView
-                    android:id="@+id/tileThreeTitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Public profile"
-                    android:textColor="@color/vet_navy"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-                <TextView
-                    android:id="@+id/tileThreeDescription"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="5dp"
-                    android:textColor="#667B8F"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            android:gravity="center_vertical"
+            android:text="  ☎   Call"
+            android:textAllCaps="false"
+            android:textSize="16sp" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/aiButton"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="20dp"
-            android:text="🐾  VetDeft AI assistant (coming soon)"
-            android:textAllCaps="false"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/nextStepsButton"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
             android:layout_height="54dp"
             android:layout_marginTop="10dp"
-            android:text="Development status"
-            android:textAllCaps="false"
-            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+            android:text="🐾  VetDeft AI assistant (coming soon)"
+            android:textAllCaps="false" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/editProfileButton"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="10dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
             android:text="Edit profile"
             android:textAllCaps="false" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Early access • Data currently stored on this device"
+            android:textColor="#8293A3"
+            android:textSize="11sp" />
     </LinearLayout>
 </ScrollView>
